@@ -54,4 +54,7 @@ GHOST_OUTFIT.iautoflip = `<g transform="rotate(-14 32 -4)"><rect x="18" y="-14" 
 GHOST_OUTFIT.iautoglow = `<ellipse cx="32" cy="-5" rx="17" ry="5.5" fill="none" stroke="#14b8a6" stroke-width="3.5" opacity=".55"/><ellipse cx="32" cy="-5" rx="17" ry="5.5" fill="none" stroke="#99f6e4" stroke-width="1.4"/>
         <path d="M9 18l1.4 3 3 1.4-3 1.4L9 27l-1.4-3.2-3-1.4 3-1.4zM55 12l1.1 2.4 2.4 1.1-2.4 1.1L55 19l-1.1-2.4-2.4-1.1 2.4-1.1z" fill="#5eead4"/>
         <path d="M13 50q19 11 38 0" stroke="#14b8a6" stroke-width="8" fill="none" stroke-linecap="round" opacity=".35"/><path d="M13 50q19 11 38 0" stroke="#14b8a6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M13 50q19 11 38 0" stroke="#ccfbf1" stroke-width="1.4" fill="none" stroke-dasharray="3 4"/>`;
+// 비비 (블랙프라이데이 블라인드, 11/28 종료): 이마로 올려 쓴 파란 안대(눈은 보이게) · 옆에 든 검정 블프 쇼핑백
+GHOST_OUTFIT.bb = `<path d="M12 14q20-6 40 0v7q-20-6-40 0z" fill="#1d4ed8"/><path d="M15 16q17-4 34 0" stroke="#3b6ef0" stroke-width="1.2" fill="none"/><path d="M52 16l7-4M52 19l6 4" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/>
+        <g transform="rotate(-8 52 56)"><path d="M48.5 50q3.5-6 7 0" stroke="#15171a" stroke-width="1.6" fill="none"/><rect x="45" y="50" width="14" height="13" rx="1.5" fill="#15171a"/><text x="52" y="59.5" font-size="6" font-weight="800" text-anchor="middle" fill="#fff">BF</text></g>`;
 const ghostOutfit = id => GHOST_OUTFIT[id] || '';
