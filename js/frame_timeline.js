@@ -1,6 +1,7 @@
 /* 프레임 변경 Timeline, 프레임 AB 테스트 네 페이지가 공유
    ch: 채널, type: deploy | ratio | copy | fix, theme: 프레임 id, why: 테스트 사유·가설 (있으면 표시) */
 const TIMELINE = [
+    { d: '2026-12-22', ch: '구글', type: 'deploy', theme: 'kcar', title: '케이카 프레임 추가 · 상품 고정 배너 3종 노출', desc: '11/28부터 매거진 (가격 표시)·매거진 (가격 숨김) 2종만 나가던 구글 상품 고정 배너에 K Car 전용 케이카 프레임을 추가했습니다. 사이즈에 따라 레이아웃 변형(a·b·c)이 있지만 하나의 프레임으로 합쳐 집계합니다. 첫날 매거진 2종이 각 약 107만 노출, 케이카는 약 12만 노출(약 5%)로 나갔습니다.' },
     { d: '2026-11-28', ch: '구글', type: 'ratio', theme: 'bb', title: '비비 프레임 테스트 종료 · 매거진 (가격 표시·숨김) 2종 노출', desc: '11/10에 투입한 비비(블랙프라이데이 블라인드) 노출을 중단했습니다. 11/27(블랙프라이데이)에 절반 비중(약 41만 노출)으로 줄였다가 11/28부터 안 나갑니다(잔여 노출 일 수천 건). 이날부터 구글 상품 고정 배너는 매거진 (가격 표시)·매거진 (가격 숨김) 2종이 각 약 75만 노출로 나갑니다.', why: '3종 균등 기간(11/10~11/27) 클릭률이 매거진 (가격 숨김) 0.041% · 매거진 (가격 표시) 0.039% · 비비 0.031%로 비비가 가장 낮았고, 블랙프라이데이 시즌도 끝나 종료.' },
     { d: '2026-11-28', ch: '구글', type: 'ratio', theme: 'redauto', title: '레드오토 프레임 종료 · 상품 오토 배너 매거진오토 2종 노출', desc: '9/9부터 상품 오토 배너를 맡아 온 레드오토 노출을 웹·모바일과 앱 모두 중단했습니다. 11/27에 절반 비중(웹·모바일 약 13만 · 앱 약 6만 노출)으로 줄였다가 11/28부터 안 나갑니다(잔여 노출 일 수십 건). 이날부터 상품 오토 배너는 매거진오토 (가격 표시)·매거진오토 (가격 숨김) 2종만 나갑니다.', why: '11/04~11/27 클릭률이 웹·모바일 매거진오토 가격 숨김 0.065% · 가격 표시 0.063% > 레드오토 0.055%, 앱 가격 표시 0.234% · 가격 숨김 0.154% > 레드오토 0.141%로 두 채널 모두 레드오토가 가장 낮아 종료.' },
     { d: '2026-11-25', ch: '카카오', type: 'deploy', theme: 'tetris', title: '테트리스·아코디언 디자인 추가 · 상품 고정 배너 3종 노출', desc: '10/29부터 매거진 하나만 나가던 카카오 상품 고정 배너에 테트리스·아코디언 두 새 디자인을 추가했습니다. 첫날 매거진 약 92만 노출, 테트리스·아코디언 각 약 9.5만 노출(각 약 9%)로 시작했습니다. 300×250 · 728×90 · 250×250 세 사이즈로 나갑니다. xlsx 지면 시트에서는 두 디자인이 \'기타\'로 묶여 와서 지면별로는 나눠 볼 수 없습니다.', why: '카카오에서 한 달 가까이 1위를 지킨 매거진을 이길 새 디자인을 찾는 테스트. 신규라 첫날은 낮은 비중으로 시작.' },
@@ -48,6 +49,7 @@ const TL_TARGET = {
     magazine: { id: 'magazine', name: '매거진 프레임', color: '#8b5cf6', src: 'https://kyungahkims.github.io/openRtb_banners.github.io/simpleMagazine/ui/openRtb_simple_magazine_250x250_ui.html' },
     magazineno: { id: 'magazineno', name: '매거진 (가격 숨김) 프레임', color: '#d946ef', src: 'https://kyungahkims.github.io/openRtb_banners.github.io/magazine_noprice/ui/openRtb_magazine_noprice_250_250_ui.html' },
     bb: { id: 'bb', name: '비비 프레임 (블랙프라이데이 블라인드)', color: '#1d4ed8', src: 'https://kyungahkims.github.io/openRtb_banners.github.io/bb/ui/openRtb_bb_250_250_ui.html' },
+    kcar: { id: 'kcar', name: '케이카 프레임', color: '#059669', src: 'https://kyungahkims.github.io/openRtb_banners.github.io/kcar/ui/openRtb_kcar_250_250_ui.html' },
     mcnal: { id: 'mcnal', name: '맥날 프레임', color: '#e09b00', src: 'https://kyungahkims.github.io/openRtb_banners.github.io/mcnal/ui/openRtb_mcnal_250_250_ui.html' },
     jelly: { id: 'jelly', name: '젤리 프레임', color: '#d946ef', src: 'https://kyungahkims.github.io/openRtb_banners.github.io/jelly/ui/openRtb_jelly_250x250_ui.html' },
     wjelly: { id: 'wjelly', name: '화이트 젤리 프레임', color: '#f472b6', src: 'https://kyungahkims.github.io/openRtb_banners.github.io/wjelly/ui/openRtb_wjelly_250x250_ui.html' },
