@@ -330,51 +330,135 @@
 	.tomb .ghost { animation: none; transform: translateY(-60px); opacity: 1 }
 }
 
-/* 가을: 비석 위로 흩날리며 떨어지는 낙엽 (바닥에 깔린 낙엽은 tombArt SVG 안에 그림). 비문이 가려지지 않게 대부분 양쪽 가장자리로 떨어짐 */
-.tomb .leaves {
+/* 겨울·새해 (2026-12-31~): 별이 뜬 밤하늘에 불꽃이 터지고 비석 위로 "2027"이 빛남. 비석 꼭대기·받침·바닥의 눈과 유령의 스파클러는 tombArt SVG 안에 그림.
+   가을 때는 이 자리에 떨어지는 낙엽이 있었음. 계절이 바뀌면 이 블록과 tombArt 의 SVG 를 함께 바꿀 것 */
+.theme-art.tomb-art {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(1.5px 1.5px at 20% 18%, #fff 50%, transparent 51%),
+		radial-gradient(1.5px 1.5px at 62% 10%, #fff 50%, transparent 51%),
+		radial-gradient(1px 1px at 84% 30%, #fff 50%, transparent 51%),
+		radial-gradient(1px 1px at 40% 34%, #fff 50%, transparent 51%),
+		radial-gradient(1px 1px at 8% 44%, #fff 50%, transparent 51%),
+		linear-gradient(#101a3d 0, #26346b calc(100% - 102px), #e6ecf6 0)
+}
+
+.tomb-sky {
+	position: absolute;
+	inset: 0;
+	pointer-events: none
+}
+
+/* 비석 왼쪽 하늘에 "HAPPY NEW YEAR 2027". 카드가 좁아 비석 옆 자리가 없으면 숨김 */
+.theme-art.tomb-art {
+	container-type: inline-size
+}
+
+.tomb-sky b {
+	position: absolute;
+	left: 0;
+	width: calc(50% - 95px);
+	bottom: 118px;
+	text-align: center;
+	color: #ffd166;
+	font-size: 24px;
+	font-weight: 900;
+	line-height: 1.1;
+	letter-spacing: .04em;
+	text-shadow: 0 0 10px rgba(255, 209, 102, .8)
+}
+
+.tomb-sky b small {
+	display: block;
+	font-size: 9px;
+	letter-spacing: .16em;
+	color: #fff3c4
+}
+
+@container (max-width: 380px) {
+	.tomb-sky b { display: none }
+}
+
+.tomb-sky .fw {
+	position: absolute;
+	width: 70px;
+	height: 70px
+}
+
+.tomb-sky .fw i {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 3px;
+	height: 14px;
+	margin: -7px 0 0 -1.5px;
+	border-radius: 2px;
+	background: currentColor;
+	opacity: 0;
+	animation: fw-burst 2.8s ease-out infinite
+}
+
+.tomb-sky .fw i:nth-child(1) { --r: 0deg }
+.tomb-sky .fw i:nth-child(2) { --r: 45deg }
+.tomb-sky .fw i:nth-child(3) { --r: 90deg }
+.tomb-sky .fw i:nth-child(4) { --r: 135deg }
+.tomb-sky .fw i:nth-child(5) { --r: 180deg }
+.tomb-sky .fw i:nth-child(6) { --r: 225deg }
+.tomb-sky .fw i:nth-child(7) { --r: 270deg }
+.tomb-sky .fw i:nth-child(8) { --r: 315deg }
+.tomb-sky .f1 { left: 8%; top: 18px; color: #ffd166 }
+.tomb-sky .f2 { right: 8%; top: 10px; color: #ff6b9a }
+.tomb-sky .f2 i { animation-delay: 1s }
+.tomb-sky .f3 { right: 30%; top: 52px; width: 46px; height: 46px; color: #6be4ff }
+.tomb-sky .f3 i { animation-delay: 1.8s; height: 10px }
+
+@keyframes fw-burst {
+	0% { transform: rotate(var(--r)) translateY(0) scaleY(.2); opacity: 0 }
+	15% { opacity: 1 }
+	70% { opacity: 1 }
+	100% { transform: rotate(var(--r)) translateY(-26px) scaleY(1); opacity: 0 }
+}
+
+/* 내리는 눈: 비문이 가려지지 않게 대부분 양쪽 가장자리로 떨어짐 */
+.tomb .snow {
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
 	z-index: 1
 }
 
-.tomb .leaves i {
+.tomb .snow i {
 	position: absolute;
-	top: -26px;
-	width: 13px;
-	height: 13px;
-	border-radius: 0 100% 0 100%;
-	background: #e07b2a;
+	top: -10px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 2px rgba(120, 140, 170, .6);
 	opacity: 0;
-	animation: leaf-fall 7.5s linear infinite
+	animation: snow-fall 9s linear infinite
 }
 
-.tomb .leaves i::after {
-	content: "";
-	position: absolute;
-	left: 50%;
-	top: 50%;
-	width: 110%;
-	height: 1px;
-	background: rgba(0, 0, 0, .25);
-	transform: translate(-50%, -50%) rotate(45deg)
-}
+.tomb .snow i:nth-child(1) { left: 4%; animation-delay: 0s }
+.tomb .snow i:nth-child(2) { left: 16%; width: 4px; height: 4px; animation-delay: -3s; animation-duration: 11s }
+.tomb .snow i:nth-child(3) { left: 30%; width: 5px; height: 5px; animation-delay: -6s; animation-duration: 10s }
+.tomb .snow i:nth-child(4) { left: 72%; animation-delay: -1.5s; animation-duration: 12s }
+.tomb .snow i:nth-child(5) { left: 86%; width: 4px; height: 4px; animation-delay: -7.5s; animation-duration: 9.5s }
+.tomb .snow i:nth-child(6) { left: 96%; width: 5px; height: 5px; animation-delay: -4.5s; animation-duration: 10.5s }
+.tomb .snow i:nth-child(7) { left: 58%; width: 3px; height: 3px; animation-delay: -9s; animation-duration: 13s }
 
-.tomb .leaves i:nth-child(1) { left: 6%; background: #d9622a; animation-delay: 0s; animation-duration: 9s }
-.tomb .leaves i:nth-child(2) { left: 50%; background: #c9752e; width: 10px; height: 10px; animation-delay: -6s; animation-duration: 11s }
-.tomb .leaves i:nth-child(3) { left: 90%; background: #e9a53b; width: 12px; height: 12px; animation-delay: -3.5s; animation-duration: 10s }
-
-@keyframes leaf-fall {
-	0% { transform: translate(0, 0) rotate(0deg); opacity: 0 }
-	6% { opacity: 1 }
-	30% { transform: translate(-14px, 70px) rotate(140deg) }
-	60% { transform: translate(10px, 150px) rotate(250deg) }
-	90% { opacity: 1 }
-	100% { transform: translate(-6px, 238px) rotate(400deg); opacity: 0 }
+@keyframes snow-fall {
+	0% { transform: translate(0, 0); opacity: 0 }
+	8% { opacity: 1 }
+	50% { transform: translate(8px, 130px) }
+	92% { opacity: 1 }
+	100% { transform: translate(-4px, 250px); opacity: 0 }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.tomb .leaves { display: none }
+	.tomb .snow { display: none }
+	.tomb-sky .fw i { animation: none; opacity: .8; transform: rotate(var(--r)) translateY(-18px) }
 }
 
 /* 선택한 기간 클릭률 1위 카드: 금빛 테두리 + 왼쪽 위 왕관 배지 + 색종이. 종료된 테마가 1위인 달(예: 9월)에는 비석 위에 붙음 */
